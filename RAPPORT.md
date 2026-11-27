@@ -6,7 +6,7 @@
 **Formation :** Data Maroc Bootcamps, projet de fin de bootcamp
 **Stack :** Python, Google Cloud Storage, Cloud Functions gen2, BigQuery, dbt, Airflow (Cloud Composer 3), Terraform
 
-> **Comment utiliser ce document :** chaque emplacement de capture est repéré par un bloc **📸 CAPTURE n°X à insérer ici**, juste au-dessus de la ligne d'image. Enregistre ta capture dans un dossier `screenshots/` placé à côté de ce fichier, avec **exactement** le nom indiqué : l'image s'affichera toute seule. Seule l'image d'architecture (n°0) est déjà fournie. Le tableau complet est dans l'[Annexe](#annexe--liste-des-captures-à-prendre). Les données sont **synthétiques** (générées), elles ne reflètent pas l'activité réelle de Fitness Park.
+
 
 ---
 
