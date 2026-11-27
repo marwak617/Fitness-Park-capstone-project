@@ -1,0 +1,26 @@
+name: fitness_capstone
+version: "1.0.0"
+config-version: 2
+profile: fitness_capstone
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  fitness_capstone:
+    curated:
+      +materialized: table
+      +schema: fitness_curated
+    marts:
+      +materialized: table
+      +schema: fitness_marts
+    analyses:
+      +materialized: view
+      +schema: fitness_marts
+
+seeds:
+  fitness_capstone:
+    +schema: fitness_curated

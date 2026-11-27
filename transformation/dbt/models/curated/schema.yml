@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: curated_membres
+    columns:
+      - {name: membre_id, tests: [not_null]}
+      - name: statut
+        tests: [{accepted_values: {values: [actif, inactif, resilie, inconnu]}}]
+  - name: curated_abonnements
+    columns:
+      - {name: abonnement_id, tests: [not_null]}
+      - name: statut
+        tests: [{accepted_values: {values: [actif, expire, resilie, inconnu]}}]
+  - name: curated_factures
+    columns:
+      - name: type_document
+        tests: [{accepted_values: {values: [facture, avoir]}}]
+  - name: curated_paiements
+    columns:
+      - name: statut
+        tests: [{accepted_values: {values: [reussi, echoue, en_attente, inconnu]}}]

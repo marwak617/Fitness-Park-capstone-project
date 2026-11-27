@@ -1,0 +1,7 @@
+mock/out/
+**/target/
+**/logs/
+.env
+__pycache__/
+
+.venv/

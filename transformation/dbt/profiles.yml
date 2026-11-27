@@ -1,0 +1,11 @@
+# Aucun secret ni id de projet en dur : tout vient de l'environnement (posé par Terraform / Composer).
+fitness_capstone:
+  target: prod
+  outputs:
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('CAPSTONE_PROJECT_ID') }}"
+      dataset: fitness_curated
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4

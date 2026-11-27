@@ -1,0 +1,19 @@
+# Contrat partagé : lu par Terraform (création des tables landing),
+# par ingest/ (validation + chargement) et par mock/ (génération).
+# Tout est chargé en STRING dans la landing ; le typage se fait en curated.
+# Le club vient du chemin GCS : <club_code>/<table>/<YYYY-MM-DD>.csv
+tables:
+  membres:
+    columns: [membre_id, civilite, nom, prenom, date_naissance, email, telephone, ville, date_inscription, statut]
+  abonnements:
+    columns: [abonnement_id, membre_id, formule_id, date_debut, date_fin, statut, canal_vente]
+  factures:
+    columns: [facture_id, abonnement_id, type_document, date_facture, montant_ht, tva, montant_ttc]
+  paiements:
+    columns: [paiement_id, facture_id, date_paiement, montant, mode_paiement, type_mouvement, statut]
+  passages:
+    columns: [passage_id, membre_id, date_passage, heure_entree, heure_sortie]
+  prospects:
+    columns: [prospect_id, nom, prenom, email, telephone, source, date_creation, statut]
+  resiliations:
+    columns: [resiliation_id, abonnement_id, date_resiliation, motif]

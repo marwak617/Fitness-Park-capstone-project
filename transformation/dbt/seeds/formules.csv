@@ -1,0 +1,5 @@
+formule_id,libelle,duree_mois,prix_mensuel
+1,Basic 12 mois,12,199
+2,Premium 12 mois,12,279
+3,Ultimate 12 mois,12,349
+4,Basic sans engagement,1,249

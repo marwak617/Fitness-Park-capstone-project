@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: fitness_landing
+    schema: fitness_landing
+    loaded_at_field: loaded_at
+    freshness:
+      warn_after: {count: 2, period: day}
+    tables:
+      - name: membres
+      - name: abonnements
+      - name: factures
+      - name: paiements
+      - name: passages
+      - name: prospects
+      - name: resiliations

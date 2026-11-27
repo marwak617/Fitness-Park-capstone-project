@@ -1,0 +1,39 @@
+version: 2
+models:
+  - name: dim_club
+    columns:
+      - {name: club_key, tests: [unique, not_null]}
+  - name: dim_formule
+    columns:
+      - {name: formule_key, tests: [unique, not_null]}
+  - name: dim_membre
+    columns:
+      - {name: membre_key, tests: [unique, not_null]}
+  - name: dim_date
+    columns:
+      - {name: date_key, tests: [unique, not_null]}
+  - name: fct_abonnements
+    columns:
+      - {name: abonnement_key, tests: [unique, not_null]}
+      - name: club_key
+        tests: [{relationships: {to: ref('dim_club'), field: club_key}}]
+      - name: formule_key
+        tests: [{relationships: {to: ref('dim_formule'), field: formule_key}}]
+      - name: membre_key
+        tests: [{relationships: {to: ref('dim_membre'), field: membre_key}}]
+      - name: statut
+        tests: [{accepted_values: {values: [actif, expire, resilie, inconnu]}}]
+  - name: fct_paiements
+    columns:
+      - {name: paiement_key, tests: [unique, not_null]}
+      - name: club_key
+        tests: [{relationships: {to: ref('dim_club'), field: club_key}}]
+      - name: membre_key
+        tests: [{relationships: {to: ref('dim_membre'), field: membre_key}}]
+  - name: fct_passages
+    columns:
+      - {name: passage_key, tests: [unique, not_null]}
+      - name: club_key
+        tests: [{relationships: {to: ref('dim_club'), field: club_key}}]
+      - name: membre_key
+        tests: [{relationships: {to: ref('dim_membre'), field: membre_key}}]
