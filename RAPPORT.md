@@ -6,7 +6,7 @@
 **Formation :** Data Maroc Bootcamps, projet de fin de bootcamp
 **Stack :** Python, Google Cloud Storage, Cloud Functions gen2, BigQuery, dbt, Airflow (Cloud Composer 3), Terraform
 
-> **Comment utiliser ce document :** chaque emplacement de capture est repéré par un bloc **📸 CAPTURE n°X à insérer ici**, juste au-dessus de la ligne d'image. Enregistre ta capture dans un dossier `screenshots/` placé à côté de ce fichier, avec **exactement** le nom indiqué : l'image s'affichera toute seule. Seule l'image d'architecture (n°0) est déjà fournie. Le tableau complet est dans l'[Annexe](#annexe--liste-des-captures-à-prendre). Les données sont **synthétiques** (générées), elles ne reflètent pas l'activité réelle de Fitness Park.
+
 
 ---
 
@@ -190,7 +190,7 @@ python main.py --dry-run --src ..\mock\out --club sale
 
 Chaque fichier valide affiche `OK`. Un fichier avec une colonne manquante ou en trop affiche `REJETE` et la liste des colonnes en cause.
 
-> 📸 **CAPTURE n°2 à insérer ici** : Test à blanc de l'ingestion → fichier `screenshots/03_dry_run.png`
+> Test à blanc de l'ingestion → fichier `screenshots/03_dry_run.png`
 
 ![Test à blanc de l'ingestion](screenshots/03_dry_run.png)
 
@@ -218,10 +218,10 @@ Avec `enable_composer = false` (valeur par défaut), Terraform crée environ 40 
 terraform output
 ```
 
-> 📸 **CAPTURE n°3 à insérer ici** : Résultat de terraform apply → fichier `screenshots/04_terraform_apply.png`
+> Résultat de terraform apply → fichier `screenshots/04_terraform_apply.png`
 
 ![Résultat de terraform apply](screenshots/04_terraform_apply.png)
-> 📸 **CAPTURE n°4 à insérer ici** : Sorties Terraform → fichier `screenshots/04_terraform_apply.png`
+> Sorties Terraform → fichier `screenshots/04_terraform_apply.png`
 
 ![Sorties Terraform](screenshots/04_terraform_apply.png)
 
@@ -235,7 +235,7 @@ terraform output
 python mock\upload_mock.py --bucket "$PROJECT-fitness-landing-raw"
 ```
 
-> 📸 **CAPTURE n°5 à insérer ici** : Fichiers dans le bucket GCS → fichier `screenshots/06_bucket_gcs.png`
+> Fichiers dans le bucket GCS → fichier `screenshots/06_bucket_gcs.png`
 
 ![Fichiers dans le bucket GCS](screenshots/06_bucket_gcs.png)
 
@@ -257,10 +257,10 @@ Invoke-RestMethod -Headers @{Authorization="Bearer $TOKEN"} -Uri "$URL`?club=FPK
 
 **Test de l'incrémental :** en relançant exactement la même commande, le résultat doit être `charges = 0` et `ignores = 7`. Aucun fichier n'est retraité.
 
-> 📸 **CAPTURE n°6 à insérer ici** : Premier appel : chargement → fichier `screenshots/07_ingest_premier_appel.png`
+> Premier appel : chargement → fichier `screenshots/07_ingest_premier_appel.png`
 
 ![Premier appel : chargement](screenshots/07_ingest_premier_appel.png)
-> 📸 **CAPTURE n°7 à insérer ici** : Second appel : fichiers ignorés → fichier `screenshots/08_ingest_second_appel.png`
+> Second appel : fichiers ignorés → fichier `screenshots/08_ingest_second_appel.png`
 
 
 
@@ -271,7 +271,7 @@ bq query --use_legacy_sql=false "SELECT status, COUNT(*) n FROM monitoring.file_
 bq query --use_legacy_sql=false "SELECT club_code, COUNT(*) n FROM fitness_landing.membres GROUP BY 1 ORDER BY 1"
 ```
 
-> 📸 **CAPTURE n°8 à insérer ici** : Journal des fichiers (file_log) → fichier `screenshots/09_file_log.png`
+> Journal des fichiers (file_log) → fichier `screenshots/09_file_log.png`
 
 ![Journal des fichiers (file_log)](screenshots/09_file_log.png)
 
@@ -321,7 +321,7 @@ Volumes obtenus : environ 7,3 k membres, 8,0 k abonnements, 15,9 k factures et p
 
 
 ![dbt build final : PASS=54](screenshots/12_dbt_build_ok.png)
-> 📸 **CAPTURE n°12 à insérer ici** : `screenshots/dbt_build.png`
+>  `screenshots/dbt_build.png`
 
 
 
@@ -348,7 +348,7 @@ group by 1, 2
 order by 1, 2
 ```
 
-> 📸 **CAPTURE n°13 à insérer ici** : Résultat Q1 → fichier `screenshots/q1.png`
+>  Résultat Q1 → fichier `screenshots/q1.png`
 
 ![Résultat Q1](screenshots/q1.png)
 
@@ -373,7 +373,7 @@ group by 1, 2
 order by pct_resiliation desc
 ```
 
-> 📸 **CAPTURE n°14 à insérer ici** : Résultat Q2 → fichier `screenshots/q2.png`
+> Résultat Q2 → fichier `screenshots/q2.png`
 
 ![Résultat Q2](screenshots/q2.png)
 
@@ -399,7 +399,7 @@ group by 1, 2, 3
 order by 1, nb_passages desc
 ```
 
-> 📸 **CAPTURE n°15 à insérer ici** : Résultat Q3 → fichier `screenshots/q3.png`
+> Résultat Q3 → fichier `screenshots/q3.png`
 
 ![Résultat Q3](screenshots/q3.png)
 
@@ -422,7 +422,7 @@ order by mrr_mad desc
 limit 10
 ```
 
-> 📸 **CAPTURE n°16 à insérer ici** : Résultat Q4 → fichier `screenshots/q4.png`
+>  Résultat Q4 → fichier `screenshots/q4.png`
 
 ![Résultat Q4](screenshots/q4.png)
 
@@ -444,7 +444,7 @@ group by 1
 order by pct_conversion desc
 ```
 
-> 📸 **CAPTURE n°17 à insérer ici** : Résultat Q5 → fichier `screenshots/q5.png`
+> Résultat Q5 → fichier `screenshots/q5.png`
 
 ![Résultat Q5](screenshots/q5.png)
 
@@ -482,7 +482,7 @@ bq query --use_legacy_sql=false "SELECT snap_id, statut, dbt_valid_from, dbt_val
 
 Pour chaque abonnement modifié, on voit deux lignes : l'ancienne (`actif`, `dbt_valid_to` rempli) et la nouvelle (`resilie`, `dbt_valid_to` vide).
 
-> 📸 **CAPTURE n°18 à insérer ici** : Versions fermées dans le snapshot → fichier `screenshots/14_snapshot_scd2.png`
+>  Versions fermées dans le snapshot → fichier `screenshots/14_snapshot_scd2.png`
 
 ![Versions fermées dans le snapshot](screenshots/14_snapshot_scd2.png)
 
@@ -511,7 +511,7 @@ terraform output airflow_uri
 
 La création de l'environnement prend 25 à 30 minutes. Terraform envoie aussi le DAG et le projet dbt dans le bucket de Composer.
 
-> 📸 **CAPTURE n°19 à insérer ici** : Environnement Composer dans la console GCP → fichier `screenshots/15_composer_environnement.png`
+>  Environnement Composer dans la console GCP → fichier `screenshots/15_composer_environnement.png`
 
 ![Environnement Composer dans la console GCP](screenshots/15_composer_environnement.png)
 
